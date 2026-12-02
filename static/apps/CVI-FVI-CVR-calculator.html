@@ -827,7 +827,33 @@ function chartRaters(res,P,forExport){
   s+=`<text x="${W-R+6}" y="${sy(mean)+4}" font-size="11" font-weight="700" fill="${P.text}">Mean ${f2(mean)}</text>`;
   return s+"</svg>";
 }
-const CHARTS={items:chartItems,dist:chartDist,raters:chartRaters};
+function chartDonut(res,P,forExport){
+  const nw=narrow(forExport),W=nw?400:560,T=forExport?40:10,H=T+250,cx=nw?250:340,cy=T+122,r=88,sw=34,C=2*Math.PI*r;
+  const cats=[["Retain",P.good,res.mod==="cvr"?"nₑ ≥ critical value":(res.cut==null?"":"≥ "+f2(res.cut))],
+              ["Revise",P.warn,res.mod==="cvr"?"0 < CVR < critical":"0.70 to cut-off"],
+              ["Eliminate",P.bad,res.mod==="cvr"?"CVR ≤ 0":"< 0.70"]]
+    .map(([k,c,d])=>({k,c,d,n:res.items.filter(o=>o.dec===k).length}));
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" ${FONT} role="img" aria-label="Items by decision">`;
+  s+=`<rect width="${W}" height="${H}" fill="${P.surface}"/>`;
+  if(forExport)s+=`<text x="16" y="22" font-size="14" font-weight="700" fill="${P.text}">Items by decision (${MOD[res.mod].I}, N = ${res.N})</text>`;
+  // legend (left), like a key list
+  cats.forEach((c,i)=>{const y=cy-30+i*30;
+    s+=`<text x="${nw?14:40}" y="${y+4}" font-size="12.5" fill="${P.muted}">${c.k}</text>`;
+    s+=`<text x="${nw?14:40}" y="${y+17}" font-size="10" fill="${P.muted}">${esc(c.d)}</text>`;
+    s+=`<circle cx="${nw?120:170}" cy="${y+4}" r="7" fill="${c.c}"/>`;});
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${P.grid}" stroke-width="${sw}"/>`;
+  const shown=cats.filter(c=>c.n>0),gap=shown.length>1?3:0;let acc=0;
+  shown.forEach(c=>{
+    const frac=c.n/res.K,len=Math.max(frac*C-gap,0.5);
+    s+=`<g data-tip="${c.k}: ${c.n} of ${res.K} items (${(100*frac).toFixed(2)}%)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c.c}" stroke-width="${sw}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-acc*C-gap/2}" transform="rotate(-90 ${cx} ${cy})"/></g>`;
+    const mid=(acc+frac/2)*2*Math.PI-Math.PI/2,lr=r+sw/2+16,lx=cx+lr*Math.cos(mid),ly=cy+lr*Math.sin(mid);
+    const anchor=Math.cos(mid)>0.25?"start":(Math.cos(mid)<-0.25?"end":"middle");
+    s+=`<text x="${lx}" y="${ly+4}" font-size="12.5" font-weight="700" fill="${P.text}" text-anchor="${anchor}">${c.n} (${(100*frac).toFixed(2)}%)</text>`;
+    acc+=frac;});
+  s+=`<text x="${cx}" y="${cy-2}" font-size="26" font-weight="800" fill="${P.text}" text-anchor="middle">${res.K}</text><text x="${cx}" y="${cy+16}" font-size="11.5" fill="${P.muted}" text-anchor="middle">items</text>`;
+  return s+"</svg>";
+}
+const CHARTS={items:chartItems,dist:chartDist,raters:chartRaters,donut:chartDonut};
 
 function downloadChart(kind,fmt){
   const res=analyse(cur),svg=CHARTS[kind](res,PAL_LIGHT,true);
@@ -917,8 +943,9 @@ function renderResults(){
   /* figures */
   h+=figure("items",`Figure 1. ${cfg.I} by item`,cur==="cvr"?`Bars coloured by decision; dashed line = critical CVR for N = ${res.N}.`:`Bars coloured by decision; dashed line = cut-off ${f2(res.cut)} for N = ${res.N}.`,cur==="cvr"?"cvr":(cur==="cvi"?"icvi":"ifvi"),chartItems(res,P),
     `<div class="legend"><span><i class="sw" style="background:${P.good}"></i>Retain</span><span><i class="sw" style="background:${P.warn}"></i>Revise</span><span><i class="sw" style="background:${P.bad}"></i>Eliminate</span></div>`);
-  h+=figure("dist","Figure 2. Rating distribution","Number of raters choosing each scale point.","dist",chartDist(res,P))+
-    figure("raters","Figure 3. Rater profile",`Proportion of items each ${cfg.rater.toLowerCase()} rated ${cur==="cvr"?"essential":"3 or 4"}; dashed line = mean.`,"ratersProfile",chartRaters(res,P));
+  h+=`<div class="two">`+figure("donut","Figure 2. Items by decision",`Share of items retained, to revise and to eliminate.`,"decision",`<div style="max-width:560px;margin:0 auto">${chartDonut(res,P)}</div>`)+
+    figure("raters","Figure 3. Rater profile",`Proportion of items each ${cfg.rater.toLowerCase()} rated ${cur==="cvr"?"essential":"3 or 4"}; dashed line = mean.`,"ratersProfile",chartRaters(res,P))+`</div>`;
+  h+=figure("dist","Figure 4. Rating distribution","Number of raters choosing each scale point.","dist",chartDist(res,P));
 
   /* report text + citation */
   const rep=reportText(res);
