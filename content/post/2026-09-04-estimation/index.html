@@ -87,6 +87,7 @@ disqus: 'true'
 95% CI: 114.6, 125.4
 </pre>
 <p><strong>Interpretation:</strong> we are 95% confident that the true population mean SBP lies between 114.6 and 125.4 mmHg.</p>
+<p><em>Note:</em> this example treats 15 mmHg as the known population standard deviation, so it uses z. If the standard deviation is estimated from the sample, use the t distribution instead (t = 2.045 for 29 degrees of freedom), which gives a slightly wider interval: 114.4, 125.6.</p>
 <p><img src="5.png" alt="Blood pressure monitor illustration with a confidence interval range shown beneath it" /></p>
 </div>
 
@@ -98,9 +99,9 @@ disqus: 'true'
 <pre>
 p̂ = 130/200 = 0.65
 0.65 ± 2.58 × √(0.65 × 0.35 / 200)
-99% CI: 0.5623, 0.7377
+99% CI: 0.5630, 0.7370
 </pre>
-<p><strong>Interpretation:</strong> we are 99% confident that the true population percentage of HIV-positive individuals is between 56.23% and 73.77%.</p>
+<p><strong>Interpretation:</strong> we are 99% confident that the true population percentage of HIV-positive individuals is between 56.30% and 73.70%.</p>
 <p><em>Note:</em> the normal approximation for proportions only works well when both <strong>np</strong> and <strong>n(1-p)</strong> are greater than 5.</p>
 <p><img src="6.png" alt="Percentage bar chart with a shaded confidence interval range around the estimated proportion" /></p>
 </div>
