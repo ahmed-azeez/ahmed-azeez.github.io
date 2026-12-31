@@ -8,7 +8,7 @@ categories:
   - project
 tags:
   - basic epi
-description: 'A plain-language guide to counting disease: ratios, proportions and rates, prevalence, risk, incidence rate and person-years, with one small worked example.'
+description: 'A plain-language guide to counting disease: ratios, proportions and rates, prevalence, risk, odds and incidence rate, and which study design gives which measure.'
 thumbnail: 'thumbnail.png'
 image: '1.png'
 imageAlt: 'A bathtub showing incidence as water from the tap, prevalence as water in the tub, and recovery or death as water leaving through the drain.'
@@ -27,6 +27,9 @@ disqus: 'true'
 <li><a href="#incidence">Incidence: Who Is Getting It?</a></li>
 <li><a href="#worked-example">One Example, Four Answers</a></li>
 <li><a href="#risk-or-rate">Risk or Rate: Which One?</a></li>
+<li><a href="#risk-vs-odds">Risk vs Odds</a></li>
+<li><a href="#risk-from-rate">From Rate to Risk</a></li>
+<li><a href="#which-study">Which Study Gives Which Measure?</a></li>
 <li><a href="#how-they-connect">How Incidence and Prevalence Connect</a></li>
 <li><a href="#comparing-populations">Be Careful When Comparing Populations</a></li>
 <li><a href="#the-bottom-line">The Bottom Line</a></li>
@@ -127,6 +130,66 @@ Incidence rate = new cases / total disease-free person-time
 <p>Watch out for names. An <strong>attack rate</strong> and a <strong>case fatality rate</strong> are called rates, but both are really proportions. Look at the bottom of the fraction, not the label.</p>
 </div>
 <hr />
+<div id="risk-vs-odds" class="section level2">
+<h2>Risk vs Odds</h2>
+<p>Risk and odds use the same people but divide them differently. Suppose 100 healthy people are followed for a year and 20 become ill.</p>
+<ul>
+<li><strong>Risk</strong> compares the ill with <em>everyone</em>: 20 / 100 = 0.20, or 20%.</li>
+<li><strong>Odds</strong> compare the ill with <em>those who stayed well</em>: 20 / 80 = 0.25, or 1 to 4.</li>
+</ul>
+<pre>
+Odds = risk / (1 − risk)
+Risk = odds / (1 + odds)
+</pre>
+<p>When a disease is rare, the two are almost the same. When it is common, they move far apart:</p>
+<table style="border-collapse: separate; border-spacing: 10px 6px;">
+<thead>
+<tr class="header"><th>Risk</th><th>Odds</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>1%</td><td>0.01</td></tr>
+<tr class="even"><td>10%</td><td>0.11</td></tr>
+<tr class="odd"><td>20%</td><td>0.25</td></tr>
+<tr class="even"><td>50%</td><td>1</td></tr>
+<tr class="odd"><td>80%</td><td>4</td></tr>
+</tbody>
+</table>
+<p>So never read odds as if they were a risk, especially when the disease is common.</p>
+</div>
+<hr />
+<div id="risk-from-rate" class="section level2">
+<h2>From Rate to Risk</h2>
+<p>You can estimate a risk from an incidence rate:</p>
+<pre>
+Risk ≈ incidence rate × time
+</pre>
+<p>If a disease has 2 new cases per 1,000 person-years, the five-year risk is about 2 × 5 = 10 per 1,000, or 1%.</p>
+<p><strong>This shortcut works only when the risk is low</strong>, roughly under 10%. Try it on our ten people: 12.5 per 100 person-years × 4 years = 50%, but the risk we observed was 37.5%. The shortcut assumes that the healthy group stays the same size. In reality it shrinks as people become ill, so the shortcut gives a number that is too high.</p>
+</div>
+<hr />
+<div id="which-study" class="section level2">
+<h2>Which Study Gives Which Measure?</h2>
+<p>This may be the most useful part of the post. <strong>The study design decides which measure you can calculate.</strong> Ask one question: did the study take a snapshot, or did it follow people over time?</p>
+<table style="border-collapse: separate; border-spacing: 10px 6px;">
+<thead>
+<tr class="header"><th>Study design</th><th>What it does</th><th>What it can measure</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>Cross-sectional</strong> (survey)</td><td>Takes a snapshot of a population</td><td><strong>Prevalence</strong></td></tr>
+<tr class="even"><td><strong>Cohort</strong></td><td>Starts with people free of the disease and follows them</td><td><strong>Risk</strong> and <strong>incidence rate</strong></td></tr>
+<tr class="odd"><td><strong>Randomised trial</strong></td><td>Assigns people to groups, then follows them</td><td><strong>Risk</strong> and <strong>incidence rate</strong> of the outcome in each group</td></tr>
+<tr class="even"><td><strong>Case-control</strong></td><td>Starts with people who have the disease and people who do not, then looks back</td><td>Usually <strong>neither</strong>; it gives an <strong>odds ratio</strong></td></tr>
+<tr class="odd"><td><strong>Disease registry or surveillance</strong></td><td>Records new cases in a known population</td><td><strong>Incidence rate</strong>, using the population size over time as the bottom</td></tr>
+</tbody>
+</table>
+<p>Why can a case-control study not give you risk or prevalence? Because the researcher chooses how many people with and without the disease to include. If you recruit 100 patients and 100 healthy people, half of your study has the disease, but that says nothing about the real population.</p>
+<p>Two common mistakes to avoid:</p>
+<ul>
+<li><strong>Reporting "incidence" from a single survey.</strong> A one-time survey finds existing cases and usually cannot tell which ones are new. That is prevalence.</li>
+<li><strong>Keeping people who already have the disease in a cohort.</strong> They must be left out at the start, because they cannot become new cases.</li>
+</ul>
+</div>
+<hr />
 <div id="how-they-connect" class="section level2">
 <h2>How Incidence and Prevalence Connect</h2>
 <p>Go back to the bathtub. The water level depends on how fast the tap runs <em>and</em> how slowly the tub drains. When a disease is uncommon and the situation is stable, there is a handy shortcut:</p>
@@ -159,6 +222,7 @@ Prevalence ≈ incidence rate × average duration of disease
 <li><strong>Prevalence</strong> tells you how many people have the disease. Use it to plan services.</li>
 <li><strong>Risk</strong> tells you how likely a healthy person is to develop it over a stated period.</li>
 <li><strong>Incidence rate</strong> tells you how fast new cases appear. It is useful for studying causes when follow-up varies.</li>
+<li><strong>Study design</strong> decides what you can measure: a snapshot gives prevalence, and follow-up gives incidence.</li>
 </ul>
 <p><em>Before you trust any number, ask: who is on the top, who is on the bottom, and over what time?</em></p>
 <p><strong>Try it yourself:</strong> a new drug stops people dying from a disease but does not cure it. What happens to incidence, and what happens to prevalence?</p>
