@@ -1,4 +1,5 @@
 ---
 name: Ahmed Azeez
-photo: '/images/logo.jpg'
+photo: '/images/logo.png'
+website: '/about/'
 ---
