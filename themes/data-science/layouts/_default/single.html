@@ -58,9 +58,9 @@
         {{- range .Params.authors }}
           {{- with $.Site.GetPage "taxonomyTerm" (printf "authors/%s" (urlize .)) }}
           {{ if .Params.twitter }}
-          <a href="https://twitter.com/{{ .Params.twitter }}" ref="author">
+          <a href="https://twitter.com/{{ .Params.twitter }}" rel="author">
           {{ else }}
-          <a href="{{ .Params.website }}" ref="author">
+          <a href="{{ .Params.website }}" rel="author">
           {{ end }}
             <div class='post__author'>
               <img src="{{ .Params.photo }}" alt="" class='post__author-img'>
@@ -80,9 +80,9 @@
       {{ end }}
 
       {{ if .Params.image }}
-        <img class="post__image" src="{{ .Params.image }}" alt="{{ .Params.imageAlt }}" class="img-responsive">
+        <img class="post__image" src="{{ .Params.image }}" alt="{{ .Params.imageAlt }}">
         {{ if .Params.imageCredit }}
-          <p class="post__image-credit">Image by <a href="{{ .Params.imageCreditLink }}">{{ .Params.imageCredit }}</a>
+          <p class="post__image-credit">Image by {{ if .Params.imageCreditLink }}<a href="{{ .Params.imageCreditLink }}">{{ .Params.imageCredit }}</a>{{ else }}{{ .Params.imageCredit }}{{ end }}
             {{ if .Params.imageSrc }}
               on <a href="{{ .Params.imageSrcLink }}">{{ .Params.imageSrc }}</a>
             {{ end }}
@@ -97,7 +97,7 @@
       {{ .Content }}
     </section>
 
-    {{ if .Params.disqus }}
+    {{ if and .Params.disqus .Site.Config.Services.Disqus.Shortname }}
     <div class='disqus'>
       <button class='disqus-show'><span class="show-message">Show Comments</span> {{ partial "icon.html" "bubbles" }}</button>
       <div class='disqus-comments' hidden>

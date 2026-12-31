@@ -534,6 +534,7 @@ pre {
 }
 
 .item__image {
+  display: block;
   position: relative;
   width: 100%;
   object-fit: cover;
@@ -669,6 +670,7 @@ pre {
 }
 
 .card-tag{
+  display: block;
   font-family: var(--bodyFont);
   color: var(--accent);
   font-size: 12px;
