@@ -4,7 +4,7 @@ let filterDrawer = document.getElementsByClassName('filters-drawer')[0]
 let chevronUp = document.getElementsByClassName('inline-svg-chevron-up')[0]
 let chevronDown = document.getElementsByClassName('inline-svg-chevron-down')[0]
 let selectedTags = document.getElementsByClassName('tag-selected')
-let allTags = document.getElementsByClassName('drawer-tag')
+let allTags = document.querySelectorAll('button.drawer-tag')
 const emptyMessage = document.getElementsByClassName('portfolio__grid-empty')[0]
 const fullFilters = document.getElementsByClassName('portfolio__grid-full')[0]
 const pageTag = sessionStorage['tag']
@@ -73,52 +73,28 @@ function rearrange(){
 const selectCat = document.getElementsByClassName("category-dropdown")[0]
 
 function handleCatChange(){
-  const val = selectCat.value
-  singular = val.slice(0, -1)
-  let anyTags = Object.values(tags).filter(d => d === true)
+  // "Posts" -> "Post", "Projects" -> "Project"
+  singular = selectCat.value === "All Categories" ? "All Categories" : selectCat.value.slice(0, -1)
+  const anyTags = Object.values(tags).some(d => d === true)
 
-  if (anyTags.length === 0){
-    if (val == "All Categories"){
-      let selected = document.getElementsByClassName('item')
-      show(selected)
-      rearrange()
-    }
-
-    else if (val != "All Categories"){
-      const unselected = document.querySelectorAll(`.item:not(.${singular})`)
-      hide(unselected)
-
-      const selected = document.getElementsByClassName(`item ${singular}`)
-      show(selected)
-      rearrange()
-    }
-  }
-
-  else if (anyTags.length > 0){
+  // with tags selected, filterByTag applies the category as well
+  if (anyTags) {
     filterByTag()
-    if (val == "All Categories"){
-      let selected = document.getElementsByClassName('.tagFound')
-      show(selected)
-      rearrange()
-    }
-
-    else if (val != "All Categories"){
-      const unselected = document.querySelectorAll(`.item:not(.${singular})`)
-      hide(unselected)
-
-      const selected = document.getElementsByClassName(`item ${singular} tagFound`)
-      show(selected)
-      rearrange()
-    }
+    return
   }
 
+  // category classes on the cards are lower case ("post", "project")
+  const category = singular === "All Categories" ? null : singular.toLowerCase()
+  const items = [...document.querySelectorAll('.item')]
+  hide(items.filter(d => category && !d.classList.contains(category)))
+  show(items.filter(d => !category || d.classList.contains(category)))
+  emptyMessage.classList.add('is-hidden')
+  rearrange()
 }
 
 selectCat.addEventListener("change", handleCatChange)
 
 
-
-const selectTag = document.getElementById("tag-search")
 
 function getTags(elem) {
   return elem.getAttribute('data-tags')
@@ -159,43 +135,6 @@ function finalizeFilters(){
   } else emptyMessage.classList.add('is-hidden')
 
   rearrange()
-}
-
-function filterTags(){
-  const val = selectTag.value
-  const options = document.getElementById('tags').childNodes
-
-  if (val === ""){
-    const all = document.querySelectorAll('.item')
-
-    const spread = [...all]
-    spread.forEach((post) => {
-        post.classList.remove('tagFound')
-      });
-    handleCatChange()
-  }
-
-  else {
-    for (var i = 0; i < options.length; i++) {
-        if (options[i].value === val) {
-          const thisVal = options[i].value
-          //const searchVal = thisVal === 'R' ? 'R' : thisVal.toLowerCase()
-          const val = selectCat.value
-
-          let selected = null
-          if (singular == 'Post') {
-            selected = document.querySelectorAll('.post')
-          } else if (singular == 'Project'){
-            selected = document.querySelectorAll('.project')
-          } else selected = document.querySelectorAll('.item')
-          searchEachPost(selected, sel)
-          finalizeFilters()
-
-          break;
-        }
-      }
-  }
-
 }
 
 function handleSinglePageTag(){
@@ -294,6 +233,12 @@ function filterByTag(){
   const tagVals = Object.keys(tags)
     .filter(d => tags[d])
     .map(d => d)
+
+  if (tagVals.length === 0) {
+    fullFilters.classList.add('is-hidden')
+    handleCatChange()
+    return
+  }
 
   let selected = null
   if (singular == 'Post') {
