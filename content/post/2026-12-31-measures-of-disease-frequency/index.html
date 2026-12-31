@@ -1,0 +1,171 @@
+---
+title: "Incidence vs Prevalence: Measuring Disease Explained Simply"
+authors:
+  - Ahmed Azeez
+date: '2026-12-31'
+slug: measures-of-disease-frequency
+categories:
+  - project
+tags:
+  - basic epi
+description: 'A plain-language guide to counting disease: ratios, proportions and rates, prevalence, risk, incidence rate and person-years, with one small worked example.'
+thumbnail: 'thumbnail.png'
+image: '1.png'
+imageAlt: 'A bathtub showing incidence as water from the tap, prevalence as water in the tub, and recovery or death as water leaving through the drain.'
+imageCredit: ''
+imageCreditLink: ''
+disqus: 'true'
+---
+
+<p>"There are 500 people with diabetes in this town." Is that a lot? You cannot say yet. In a town of 1,000 people it is alarming. In a city of a million it is surprisingly few. And are those 500 people newly diagnosed, or have they had diabetes for years? This post shows how epidemiologists turn a simple count into a number that means something.</p>
+<p>Keep the bathtub above in mind as you read. <strong>Incidence</strong> is the water coming in from the tap: new cases. <strong>Prevalence</strong> is the water already in the tub: everyone who has the disease now. People leave through the drain when they recover or die.</p>
+<hr />
+<ul>
+<li><a href="#top-and-bottom">Every Measure Has a Top and a Bottom</a></li>
+<li><a href="#ratio-proportion-rate">Ratio, Proportion, Rate</a></li>
+<li><a href="#prevalence">Prevalence: Who Has It?</a></li>
+<li><a href="#incidence">Incidence: Who Is Getting It?</a></li>
+<li><a href="#worked-example">One Example, Four Answers</a></li>
+<li><a href="#risk-or-rate">Risk or Rate: Which One?</a></li>
+<li><a href="#how-they-connect">How Incidence and Prevalence Connect</a></li>
+<li><a href="#comparing-populations">Be Careful When Comparing Populations</a></li>
+<li><a href="#the-bottom-line">The Bottom Line</a></li>
+</ul>
+<hr />
+<div id="top-and-bottom" class="section level2">
+<h2>Every Measure Has a Top and a Bottom</h2>
+<p>Almost every measure of disease is a fraction, so two questions come first:</p>
+<ul>
+<li><strong>The top (numerator):</strong> who counts as a case? Diabetes by blood test and diabetes by self-report will give different numbers.</li>
+<li><strong>The bottom (denominator):</strong> who could have been a case? This is the <strong>population at risk</strong>. For cervical cancer, for example, men do not belong in it.</li>
+</ul>
+<p>If either part is unclear, the result is unclear too, however precise it looks.</p>
+</div>
+<hr />
+<div id="ratio-proportion-rate" class="section level2">
+<h2>Ratio, Proportion, Rate</h2>
+<p>These three words are often mixed up. The difference is in the bottom of the fraction.</p>
+<table style="border-collapse: separate; border-spacing: 10px 6px;">
+<thead>
+<tr class="header"><th>Measure</th><th>What it does</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>Ratio</strong></td><td>Divides any number by another</td><td>2 nurses for every 1 doctor</td></tr>
+<tr class="even"><td><strong>Proportion</strong></td><td>A ratio where the top is part of the bottom; always between 0 and 1 (0% to 100%)</td><td>30 of 200 students smoke: 15%</td></tr>
+<tr class="odd"><td><strong>Rate</strong></td><td>Has time in the bottom; shows how fast something happens</td><td>4 new cases per 1,000 person-years</td></tr>
+</tbody>
+</table>
+<p>In the strict sense, proportions and rates are both special kinds of ratio.</p>
+</div>
+<hr />
+<div id="prevalence" class="section level2">
+<h2>Prevalence: Who Has It?</h2>
+<p><strong>Prevalence</strong> is the proportion of people who have the disease. It counts old and new cases together, like all the water in the tub.</p>
+<ul>
+<li><strong>Point prevalence:</strong> the proportion with the disease at one moment, such as the day of a survey.</li>
+<li><strong>Period prevalence:</strong> the proportion who had the disease at any time during a period, such as one year. It includes people who already had it at the start and people who developed it later.</li>
+</ul>
+<pre>
+Point prevalence = existing cases at one time / everyone in the population at that time
+</pre>
+<p>Prevalence tells us how big the burden is, so it helps when planning clinics, staff and medicines. It is weaker for finding causes. People who live longer with a disease are more likely to be counted, so a factor linked to high prevalence may help people <em>survive</em> with the disease rather than cause it.</p>
+</div>
+<hr />
+<div id="incidence" class="section level2">
+<h2>Incidence: Who Is Getting It?</h2>
+<p><strong>Incidence</strong> counts only new cases, so it needs people who are free of the disease at the start and followed over time. There are two ways to express it.</p>
+<p><strong>1. Cumulative incidence (risk).</strong> The proportion of healthy people who develop the disease during a stated period.</p>
+<pre>
+Risk = new cases during the period / disease-free people at the start
+</pre>
+<p>Always give the time period. "A risk of 5%" means little until you know whether it is over one year or twenty.</p>
+<p><strong>2. Incidence rate.</strong> The speed at which new cases appear. The bottom is <strong>person-time</strong>: the total time that everyone was watched while still healthy.</p>
+<pre>
+Incidence rate = new cases / total disease-free person-time
+</pre>
+<p>One person followed for four healthy years gives 4 <strong>person-years</strong>. Four people followed for one healthy year each also give 4 person-years.</p>
+</div>
+<hr />
+<div id="worked-example" class="section level2">
+<h2>One Example, Four Answers</h2>
+<p>Imagine ten people followed for four years to see who develops type 2 diabetes. These numbers are invented to keep the arithmetic easy.</p>
+<div class="float">
+<img src="2.png" alt="Timeline of ten people over four years. A and B have diabetes from the start. C, D and I are diagnosed at years 1, 2 and 3. H moves away at year 2. E, F, G and J stay healthy for four years. Healthy person-years total 24." />
+<div class="figcaption">Two people have diabetes at the start, three develop it, and one moves away after two years.</div>
+</div>
+<table style="border-collapse: separate; border-spacing: 10px 6px;">
+<thead>
+<tr class="header"><th>Question</th><th>Measure</th><th>Calculation</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Who had diabetes on day one?</td><td>Point prevalence</td><td>2 / 10 = <strong>20%</strong></td></tr>
+<tr class="even"><td>Who had it at any time in the four years?</td><td>Period prevalence</td><td>(2 + 3) / 10 = <strong>50%</strong></td></tr>
+<tr class="odd"><td>What share of healthy people developed it?</td><td>Four-year risk</td><td>3 / 8 = <strong>37.5%</strong></td></tr>
+<tr class="even"><td>How fast did new cases appear?</td><td>Incidence rate</td><td>3 / 24 = <strong>12.5 per 100 person-years</strong></td></tr>
+</tbody>
+</table>
+<p>Two details matter here:</p>
+<ul>
+<li><strong>Persons A and B are left out of the incidence calculations.</strong> They already had diabetes, so they could not become new cases.</li>
+<li><strong>Person H is a problem for the risk.</strong> We do not know what happened after the move. The figure of 37.5% assumes that H stayed healthy. The rate handles this better: it simply counts the two healthy years we observed.</li>
+</ul>
+</div>
+<hr />
+<div id="risk-or-rate" class="section level2">
+<h2>Risk or Rate: Which One?</h2>
+<table style="border-collapse: separate; border-spacing: 10px 6px;">
+<thead>
+<tr class="header"><th></th><th>Risk (cumulative incidence)</th><th>Incidence rate</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>Question</strong></td><td>How likely is it?</td><td>How fast is it happening?</td></tr>
+<tr class="even"><td><strong>Range</strong></td><td>0 to 1</td><td>0 upwards, with no upper limit</td></tr>
+<tr class="odd"><td><strong>Best when</strong></td><td>Nearly everyone is followed for the whole period</td><td>People join, leave or are followed for different lengths of time</td></tr>
+<tr class="even"><td><strong>Easy to explain to a patient?</strong></td><td>Yes</td><td>Less so</td></tr>
+</tbody>
+</table>
+<p>Watch out for names. An <strong>attack rate</strong> and a <strong>case fatality rate</strong> are called rates, but both are really proportions. Look at the bottom of the fraction, not the label.</p>
+</div>
+<hr />
+<div id="how-they-connect" class="section level2">
+<h2>How Incidence and Prevalence Connect</h2>
+<p>Go back to the bathtub. The water level depends on how fast the tap runs <em>and</em> how slowly the tub drains. When a disease is uncommon and the situation is stable, there is a handy shortcut:</p>
+<pre>
+Prevalence ≈ incidence rate × average duration of disease
+</pre>
+<p>Suppose a disease has 2 new cases per 1,000 person-years and lasts 10 years on average. Prevalence is about 2%. Now a new treatment helps patients live with it for 20 years. Prevalence rises to about 4%, although nobody is catching it any faster.</p>
+<p>So <strong>rising prevalence is not always bad news</strong>. It can mean more new cases, but also longer survival, better diagnosis, or patients moving into the area. Prevalence can fall because people are cured, or because they die quickly.</p>
+</div>
+<hr />
+<div id="comparing-populations" class="section level2">
+<h2>Be Careful When Comparing Populations</h2>
+<p>Take two invented towns of 10,000 people. In both, the yearly death rate is 1 per 1,000 in younger people and 20 per 1,000 in older people.</p>
+<table style="border-collapse: separate; border-spacing: 10px 6px;">
+<thead>
+<tr class="header"><th>Town</th><th>Younger</th><th>Older</th><th>Deaths</th><th>Overall (crude) death rate</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>A</td><td>9,000</td><td>1,000</td><td>9 + 20 = 29</td><td>2.9 per 1,000</td></tr>
+<tr class="even"><td>B</td><td>5,000</td><td>5,000</td><td>5 + 100 = 105</td><td>10.5 per 1,000</td></tr>
+</tbody>
+</table>
+<p>Town B looks far more dangerous, but at any given age the two towns are identical. Town B simply has more older people. This is <strong>confounding by age</strong>, and <strong>age-standardised rates</strong> are used to make the comparison fair.</p>
+<p>One more caution: when these measures come from a sample, they are estimates. Report them with a confidence interval, as explained in <a href="/2026/09/04/estimation-explained/">the post on estimation</a>.</p>
+</div>
+<hr />
+<div id="the-bottom-line" class="section level2">
+<h2>💡 The Bottom Line</h2>
+<ul>
+<li><strong>Prevalence</strong> tells you how many people have the disease. Use it to plan services.</li>
+<li><strong>Risk</strong> tells you how likely a healthy person is to develop it over a stated period.</li>
+<li><strong>Incidence rate</strong> tells you how fast new cases appear. It is useful for studying causes when follow-up varies.</li>
+</ul>
+<p><em>Before you trust any number, ask: who is on the top, who is on the bottom, and over what time?</em></p>
+<p><strong>Try it yourself:</strong> a new drug stops people dying from a disease but does not cure it. What happens to incidence, and what happens to prevalence?</p>
+<details>
+<summary>Show the answer</summary>
+<p>Incidence stays the same, because the drug does not prevent new cases. Prevalence goes up, because people live longer with the disease. The tap runs as before, but the drain is slower.</p>
+</details>
+</div>
+<hr />
+<p><em>Source: the topics in this post follow the lecture "Measures of disease frequency" by Madhukar Pai, MD, PhD, McGill University. The wording, examples and drawings here are original.</em></p>
